@@ -1,0 +1,56 @@
+# Konfigurasi Eksperimen V4 (Baseline sqrt, 8 Kelas):
+# Dataset Resmi OIA-ODIR (mode: monocular, 1 mata per-eye), ViT-5 Small (22M, 224x224),
+# 8 Kelas (N, D, G, C, A, H, M, O), pos_weight_mode: sqrt, tanpa resampling,
+# early_stopping monitor=val_macro_f1 (min_epochs=15, patience=8). Single Seed = 42.
+
+mode: monocular
+model: vit5_small
+input_size: 224
+exclude_labels: []
+labels: ["N", "D", "G", "C", "A", "H", "M", "O"]
+
+optimizer: adamw
+lr: 5.0e-5
+weight_decay: 0.003
+scheduler: cosine
+epochs:
+  min: 15
+  max: 50
+batch_size: 16
+dropout: 0.3
+drop_path: 0.05
+early_stopping:
+  patience: 8
+  monitor: val_macro_f1               # Dimonitor pada Off-site Test Set (val)
+  min_epochs: 15
+
+loss: class_weighted_bce
+pos_weight_mode: sqrt
+
+threshold: per_class_tuned_on_val
+threshold_tuning:
+  grid_start: 0.05
+  grid_end: 0.98
+  grid_steps: 94
+  min_precision: 0.15
+
+seed: 42
+
+split:
+  train: 0.70
+  val: 0.10
+  test: 0.20
+
+data_resampling:
+  undersample: {}
+  oversample: {}
+
+paths:
+  raw_data_dir: /content/data/raw_oia_odir
+  processed_data_dir: data/processed/224
+  split_file: splits/split_oia_odir_8class.csv
+  norm_stats: artifacts/norm_stats.json
+  thresholds: artifacts/thresholds.json
+  checkpoint_dir: checkpoints
+  results_dir: results
+  pretrained_weights: weights/vit5_small_patch16_224.pth

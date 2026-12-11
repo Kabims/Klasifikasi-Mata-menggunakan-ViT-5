@@ -1,0 +1,47 @@
+# Byte-compiled / optimized / DLL files
+__pycache__/
+*.py[cod]
+*$py.class
+build/
+dist/
+*.egg-info/
+
+# Pytest / Coverage caches
+.pytest_cache/
+.coverage
+htmlcov/
+
+# Jupyter Notebook checkpoints
+.ipynb_checkpoints/
+
+# Data, Weights, Checkpoints, and Artifacts (per AGENTS.md §4 & §11)
+data/
+weights/
+checkpoints/
+artifacts/
+results/
+*.pth
+*.pt
+*.tar.gz
+*.zip
+
+# Local documents, agent instructions & proposal PDFs
+*.pdf
+AGENTS.md
+DEVIATIONS.md
+
+# Environment and logs
+.env
+.venv
+env/
+venv/
+*.log
+
+# IDE / Editor settings
+.vscode/
+.idea/
+
+# OS generated files
+.DS_Store
+Thumbs.db
+desktop.ini
